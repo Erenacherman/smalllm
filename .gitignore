@@ -1,0 +1,49 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Virtual environment and packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Project runtime/generated data
+checkpoints/
+logs/
+models/
+storage/
+uploads/
+
+# Common local datasets or exports
+dataset/
+*.sqlite3
+*.db
+
+# Frontend build output
+frontend/dist/
+frontend/build/
+
+# Notebook checkpoints if used later
+.ipynb_checkpoints/
