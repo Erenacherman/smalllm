@@ -1,5 +1,12 @@
 {
-  "uploaded_files": [],
+  "uploaded_files": [
+    {
+      "filename": "Ananthu_tution-fee.docx",
+      "size": 8239,
+      "char_count": 863,
+      "timestamp": 1782885058.1306086
+    }
+  ],
   "config": {
     "epochs": 20,
     "lr": 0.005,

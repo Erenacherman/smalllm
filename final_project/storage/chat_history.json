@@ -1,0 +1,32 @@
+[
+  {
+    "role": "user",
+    "content": "principal name",
+    "timestamp": 1782885389.7168872
+  },
+  {
+    "role": "ai",
+    "content": "ch.                                                                                                                                                                                                     ",
+    "timestamp": 1782885389.7168891
+  },
+  {
+    "role": "user",
+    "content": "Date",
+    "timestamp": 1782885429.6278045
+  },
+  {
+    "role": "ai",
+    "content": ": 01.07.2026                                                                                                                                                                                            ",
+    "timestamp": 1782885429.6278057
+  },
+  {
+    "role": "user",
+    "content": "BONAFIDE",
+    "timestamp": 1782885473.9020116
+  },
+  {
+    "role": "ai",
+    "content": " CERTIFICATE\n\n           This is to certify that Mr.ANANTHU A.S (23CS007) S/o ANIL KUMAR S is a bonafide student of Sri Shakthi Institute of Eneering and Technology)\n\n\n\nCLASS ADVISOR                  ",
+    "timestamp": 1782885473.9020128
+  }
+]

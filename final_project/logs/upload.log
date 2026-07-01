@@ -1,2 +1,5 @@
 [2026-07-01 11:13:14] [INFO] Running TXT parser on: doc1.txt
 [2026-07-01 11:14:21] [INFO] Running TXT parser on: doc1.txt
+[2026-07-01 11:20:58] [INFO] Saved uploaded document: Ananthu_tution-fee.docx (8239 bytes)
+[2026-07-01 11:20:58] [INFO] Running DOCX parser on: Ananthu_tution-fee.docx
+[2026-07-01 11:20:58] [INFO] Successfully processed upload 'Ananthu_tution-fee.docx'. Vocab updated: True

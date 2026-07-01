@@ -1,0 +1,25 @@
+[2026-07-01 11:21:38] [INFO] Preparing dataset. Total tokens: 939
+[2026-07-01 11:21:38] [INFO] Dataset created successfully.
+[2026-07-01 11:21:38] [INFO] Initializing model on cpu...
+[2026-07-01 11:21:43] [INFO] Beginning optimization loops...
+[2026-07-01 11:21:56] [INFO] Epoch 1/20 | Loss: 1.3856 | Perplexity: 4.00 | Time: 12.4s
+[2026-07-01 11:22:11] [INFO] Epoch 2/20 | Loss: 0.5301 | Perplexity: 1.70 | Time: 27.4s
+[2026-07-01 11:22:23] [INFO] Epoch 3/20 | Loss: 0.2359 | Perplexity: 1.27 | Time: 40.0s
+[2026-07-01 11:22:36] [INFO] Epoch 4/20 | Loss: 0.1517 | Perplexity: 1.16 | Time: 52.7s
+[2026-07-01 11:22:48] [INFO] Epoch 5/20 | Loss: 0.1178 | Perplexity: 1.13 | Time: 65.0s
+[2026-07-01 11:23:01] [INFO] Epoch 6/20 | Loss: 0.1084 | Perplexity: 1.11 | Time: 77.9s
+[2026-07-01 11:23:14] [INFO] Epoch 7/20 | Loss: 0.1076 | Perplexity: 1.11 | Time: 90.5s
+[2026-07-01 11:23:26] [INFO] Epoch 8/20 | Loss: 0.1021 | Perplexity: 1.11 | Time: 103.1s
+[2026-07-01 11:23:39] [INFO] Epoch 9/20 | Loss: 0.0955 | Perplexity: 1.10 | Time: 116.0s
+[2026-07-01 11:23:52] [INFO] Epoch 10/20 | Loss: 0.0889 | Perplexity: 1.09 | Time: 128.6s
+[2026-07-01 11:24:06] [INFO] Epoch 11/20 | Loss: 0.0904 | Perplexity: 1.09 | Time: 142.5s
+[2026-07-01 11:24:18] [INFO] Epoch 12/20 | Loss: 0.0873 | Perplexity: 1.09 | Time: 155.1s
+[2026-07-01 11:24:31] [INFO] Epoch 13/20 | Loss: 0.0859 | Perplexity: 1.09 | Time: 168.0s
+[2026-07-01 11:24:44] [INFO] Epoch 14/20 | Loss: 0.0822 | Perplexity: 1.09 | Time: 180.7s
+[2026-07-01 11:24:57] [INFO] Epoch 15/20 | Loss: 0.0803 | Perplexity: 1.08 | Time: 193.5s
+[2026-07-01 11:25:09] [INFO] Epoch 16/20 | Loss: 0.0793 | Perplexity: 1.08 | Time: 206.1s
+[2026-07-01 11:25:22] [INFO] Epoch 17/20 | Loss: 0.0783 | Perplexity: 1.08 | Time: 218.6s
+[2026-07-01 11:25:35] [INFO] Epoch 18/20 | Loss: 0.0812 | Perplexity: 1.08 | Time: 231.5s
+[2026-07-01 11:25:48] [INFO] Epoch 19/20 | Loss: 0.0885 | Perplexity: 1.09 | Time: 244.5s
+[2026-07-01 11:26:00] [INFO] Epoch 20/20 | Loss: 0.0893 | Perplexity: 1.09 | Time: 257.3s
+[2026-07-01 11:26:00] [INFO] Saved completed checkpoint to 'completed_model.pt'.
