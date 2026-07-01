@@ -1,0 +1,12 @@
+{
+  "uploaded_files": [],
+  "config": {
+    "epochs": 20,
+    "lr": 0.005,
+    "batch_size": 16,
+    "embed_dim": 128,
+    "context_len": 64,
+    "num_layers": 3,
+    "num_heads": 4
+  }
+}

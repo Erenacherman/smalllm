@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard to train and converse with a custom Small Language Model built completely from scratch.">
+    <title>Antigravity - Small Language Model Studio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for Live Loss plotting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Style Sheet link -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo-icon">▲</span>
+                <h1 id="main-title">Antigravity</h1>
+                <span class="logo-sub">SLM STUDIO</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" id="btn-upload" onclick="switchTab('upload')">
+                    <span class="btn-icon">📁</span> Upload Corpus
+                </button>
+                <button class="nav-btn" id="btn-dataset" onclick="switchTab('dataset')">
+                    <span class="btn-icon">📊</span> Dataset & Vocab
+                </button>
+                <button class="nav-btn" id="btn-train" onclick="switchTab('train')">
+                    <span class="btn-icon">⚙️</span> Training Console
+                </button>
+                <button class="nav-btn" id="btn-chat" onclick="switchTab('chat')">
+                    <span class="btn-icon">💬</span> Chat Arena
+                </button>
+                <button class="nav-btn" id="btn-models" onclick="switchTab('models')">
+                    <span class="btn-icon">💾</span> Checkpoints
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot idled" id="status-dot"></span>
+                    <span class="status-text" id="status-text">System Idle</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Area -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="top-header">
+                <h2>SLM scratchpad</h2>
+                <div class="device-tag">CPU / GPU Acceleration</div>
+            </header>
+
+            <!-- TAB 1: UPLOAD -->
+            <section class="tab-content active" id="tab-upload">
+                <div class="grid-card double-width">
+                    <h3>Ingest Knowledge Base</h3>
+                    <p class="subtitle">Upload TXT, PDF, DOCX, MD, or CSV files. The manual parsers will extract, normalize, and append the text to build the training corpus.</p>
+                    
+                    <div class="upload-dropzone" id="dropzone">
+                        <span class="upload-icon">📤</span>
+                        <p>Drag & drop your files here, or <span class="browse-link">browse</span></p>
+                        <input type="file" id="file-input" accept=".txt,.pdf,.docx,.md,.markdown,.csv" style="display: none;">
+                        <span class="file-limits">Supported: PDF, DOCX, TXT, MD, CSV (max 10MB)</span>
+                    </div>
+                    
+                    <div class="upload-progress-container" id="upload-progress" style="display: none;">
+                        <div class="progress-bar-outer">
+                            <div class="progress-bar-inner" style="width: 0%;"></div>
+                        </div>
+                        <span class="upload-status-text">Processing document...</span>
+                    </div>
+                    
+                    <div id="upload-feedback"></div>
+                    
+                    <hr class="card-divider">
+                    
+                    <h4>Uploaded Documents Database</h4>
+                    <div class="uploaded-files-table-container">
+                        <table class="vocab-table">
+                            <thead>
+                                <tr>
+                                    <th>Filename</th>
+                                    <th>Size (Bytes)</th>
+                                    <th>Characters Count</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="uploaded-files-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: DATASET & VOCAB -->
+            <section class="tab-content" id="tab-dataset">
+                <div class="grid-layout-half">
+                    <!-- Left: Dataset Viewer -->
+                    <div class="grid-card">
+                        <h3>Dataset Viewer</h3>
+                        <p class="subtitle">A preview of the raw preprocessed text and the converted integer sequences.</p>
+                        <div class="viewer-box">
+                            <h4>Raw Text Characters</h4>
+                            <pre class="scroll-box" id="dataset-raw-text">Loading...</pre>
+                            
+                            <h4>Encoded Token Sequence</h4>
+                            <div class="token-container scroll-box" id="dataset-encoded-tokens">Loading...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Vocab Viewer -->
+                    <div class="grid-card">
+                        <h3>Vocabulary Table</h3>
+                        <p class="subtitle">The complete list of mapped characters (tokens) inside the model's vocabulary.</p>
+                        <div class="vocab-table-container">
+                            <table class="vocab-table">
+                                <thead>
+                                    <tr>
+                                        <th>Token ID</th>
+                                        <th>Character</th>
+                                        <th>Hex / Special Code</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vocab-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TRAINING -->
+            <section class="tab-content" id="tab-train">
+                <div class="grid-layout-half">
+                    <!-- Left: Hyperparameters Form -->
+                    <div class="grid-card">
+                        <h3>Hyperparameters</h3>
+                        <p class="subtitle">Configure the manual Transformer layers and batch sequences.</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="input-epochs">Training Epochs</label>
+                                <input type="number" id="input-epochs" value="20" min="1" max="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-lr">Learning Rate</label>
+                                <input type="number" id="input-lr" value="0.005" step="0.001" min="0.0001" max="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-batch">Batch Size</label>
+                                <input type="number" id="input-batch" value="16" min="1" max="512">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-context">Context Length</label>
+                                <input type="number" id="input-context" value="64" min="4" max="256">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-dim">Embedding Size (d_model)</label>
+                                <input type="number" id="input-dim" value="128" min="16" max="512">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-heads">Attention Heads</label>
+                                <input type="number" id="input-heads" value="4" min="1" max="16">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-layers">Transformer Layers</label>
+                                <input type="number" id="input-layers" value="3" min="1" max="12">
+                            </div>
+                        </div>
+                        
+                        <div class="train-actions">
+                            <button class="action-btn primary" id="btn-start-train" onclick="startTraining()">Start Training</button>
+                            <button class="action-btn danger" id="btn-stop-train" onclick="stopTraining()" disabled>Stop Training</button>
+                        </div>
+                        
+                        <div class="training-metrics">
+                            <div class="metric-card">
+                                <span class="metric-label">Current Loss</span>
+                                <span class="metric-val" id="metric-loss">0.0000</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Perplexity</span>
+                                <span class="metric-val" id="metric-perplexity">0.00</span>
+                            </div>
+                            <div class="metric-card">
+                                <span class="metric-label">Epoch Progress</span>
+                                <span class="metric-val" id="metric-epoch">0 / 0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-bar-container">
+                            <div class="progress-label">Total Progress</div>
+                            <div class="progress-bar-outer">
+                                <div class="progress-bar-inner" id="training-progress-bar" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-percentage" id="training-progress-percent">0%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Charts & Live Console Logs -->
+                    <div class="grid-card flex-column">
+                        <h3>Loss Evolution</h3>
+                        <div class="chart-container">
+                            <canvas id="lossChart"></canvas>
+                        </div>
+                        
+                        <h3>Live Console Logs</h3>
+                        <div class="console-log-container">
+                            <pre class="console-box" id="console-logs">System ready to compile and optimize...</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CHAT -->
+            <section class="tab-content" id="tab-chat">
+                <div class="grid-layout-chat">
+                    <!-- Left: Chat Arena -->
+                    <div class="grid-card chat-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h3>Chat Arena</h3>
+                            <button class="action-btn danger" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;" onclick="clearChatHistory()">Clear Chat</button>
+                        </div>
+                        <p class="subtitle">Converse with the Small Language Model. Ask it questions about the uploaded files.</p>
+                        
+                        <div class="chat-message-container" id="chat-messages">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input" placeholder="Enter a prompt and hit enter..." onkeydown="checkChatEnter(event)">
+                            <button class="send-btn" id="btn-chat-send" onclick="sendChatMessage()">Send ──►</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Generation parameters -->
+                    <div class="grid-card">
+                        <h3>Sampling Settings</h3>
+                        <p class="subtitle">Adjust generation variables to control creativity and predictability.</p>
+                        
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-temp">Temperature (Scale)</label>
+                                <span class="slider-value" id="val-temp">0.70</span>
+                            </div>
+                            <input type="range" id="slider-temp" min="0.1" max="2.0" step="0.05" value="0.7">
+                            <span class="slider-desc">Lower values make the output deterministic. Higher values encourage random creativity.</span>
+                        </div>
+                        
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-topk">Top-K Filtering</label>
+                                <span class="slider-value" id="val-topk">10</span>
+                            </div>
+                            <input type="range" id="slider-topk" min="0" max="100" step="1" value="10">
+                            <span class="slider-desc">Restricts choices to the top K most likely characters. Set to 0 to disable.</span>
+                        </div>
+                        
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-topp">Top-P (Nucleus)</label>
+                                <span class="slider-value" id="val-topp">0.90</span>
+                            </div>
+                            <input type="range" id="slider-topp" min="0.0" max="1.0" step="0.05" value="0.9">
+                            <span class="slider-desc">Limits selection to candidates exceeding cumulative probability P. Set to 0 to disable.</span>
+                        </div>
+                        
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-len">Max New Tokens</label>
+                                <span class="slider-value" id="val-len">200</span>
+                            </div>
+                            <input type="range" id="slider-len" min="10" max="1000" step="10" value="200">
+                            <span class="slider-desc">Maximum characters to generate sequentially.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: MODELS -->
+            <section class="tab-content" id="tab-models">
+                <div class="grid-card double-width">
+                    <h3>Checkpoint Manager</h3>
+                    <p class="subtitle">Save, load, and manage local model weights.</p>
+                    
+                    <div class="save-current-section">
+                        <h4>Save Current Active Model</h4>
+                        <div class="save-input-row">
+                            <input type="text" id="model-save-name" placeholder="my_model_checkpoint">
+                            <button class="action-btn primary" onclick="saveModelCheckpoint()">Save Weights</button>
+                        </div>
+                    </div>
+                    
+                    <hr class="card-divider">
+                    
+                    <h4>Saved Checkpoints</h4>
+                    <div class="models-grid" id="checkpoints-container">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
