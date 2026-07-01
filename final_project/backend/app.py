@@ -88,7 +88,10 @@ model_state = {
     "num_layers": 3,
     "num_heads": 4,
     "vocab_size": 0,
-    "device": "cuda" if torch.cuda.is_available() else "cpu"
+    "device": "cuda" if torch.cuda.is_available() else "cpu",
+    "active_model_name": "Base Model (Initial)",
+    "active_dataset": "Default Seed Corpus",
+    "active_date": "N/A"
 }
 
 # --------------------------------------------------------------------------
@@ -172,7 +175,9 @@ def handle_upload():
     file = request.files['file']
     if file.filename == '':
         return api_response(400, "error", "Filename is empty.")
-        
+
+    append_mode = request.form.get("append", "false").lower() == "true"
+    
     # Save original document permanently in storage/uploaded_files/
     save_path = os.path.join(UPLOADED_FILES_DIR, file.filename)
     file.save(save_path)
@@ -182,15 +187,59 @@ def handle_upload():
         # Extract text via parsers
         extracted_text = parse_document(save_path)
         
-        # Append to database corpus
-        with open(CORPUS_PATH, 'a', encoding='utf-8') as f:
-            f.write("\n" + extracted_text)
+        if not append_mode:
+            # Overwrite database corpus with ONLY the new text
+            with open(CORPUS_PATH, 'w', encoding='utf-8') as f:
+                f.write(extracted_text)
             
-        # Update tokenizer vocabulary incrementally (bypasses full rebuild)
-        is_updated = model_state["tokenizer"].update_vocab(extracted_text)
-        model_state["vocab_size"] = len(model_state["tokenizer"].vocab)
-        
-        # Save file metadata
+            # Delete other files in storage/uploaded_files/
+            for f_meta in metadata["uploaded_files"]:
+                old_path = os.path.join(UPLOADED_FILES_DIR, f_meta["filename"])
+                if os.path.exists(old_path) and f_meta["filename"] != file.filename:
+                    try:
+                        os.remove(old_path)
+                    except Exception as e:
+                        log_error(f"Failed to delete old file in replace mode: {f_meta['filename']}", e)
+            
+            # Reset file metadata tracking list to empty (we will append the new one below)
+            metadata["uploaded_files"] = []
+            
+            # Rebuild vocabulary from scratch for tokenizer
+            model_state["tokenizer"].build_vocab(extracted_text)
+            model_state["vocab_size"] = len(model_state["tokenizer"].vocab)
+            
+            # Clear old active trained model and logs since vocab structure changed
+            model_state["model"] = None
+            model_state["active_model_name"] = "None Loaded (Fresh Corpus)"
+            model_state["active_dataset"] = file.filename
+            model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+            
+            # Clear chat logs
+            save_chat_history([])
+            
+            # Clear training metrics
+            training_state["current_epoch"] = 0
+            training_state["current_loss"] = 0.0
+            training_state["perplexity"] = 0.0
+            training_state["progress_percent"] = 0
+            training_state["loss_history"] = []
+            training_state["logs"] = []
+            
+            is_updated = True
+        else:
+            # Append to database corpus
+            with open(CORPUS_PATH, 'a', encoding='utf-8') as f:
+                f.write("\n" + extracted_text)
+                
+            # Update tokenizer vocabulary incrementally (bypasses full rebuild)
+            is_updated = model_state["tokenizer"].update_vocab(extracted_text)
+            model_state["vocab_size"] = len(model_state["tokenizer"].vocab)
+            
+            # Reset active model since vocabulary expanded
+            model_state["model"] = None
+            model_state["active_model_name"] = "None Loaded (Corpus Updated)"
+            
+        # Add metadata element
         file_meta = {
             "filename": file.filename,
             "size": os.path.getsize(save_path),
@@ -199,6 +248,10 @@ def handle_upload():
         }
         metadata["uploaded_files"].append(file_meta)
         save_metadata()
+        
+        # Update active dataset listing
+        model_state["active_dataset"] = ", ".join([f["filename"] for f in metadata["uploaded_files"]])
+        model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
         
         upload_logger.info(f"Successfully processed upload '{file.filename}'. Vocab updated: {is_updated}")
         return api_response(200, "success", f"File '{file.filename}' processed successfully.", {
@@ -251,6 +304,12 @@ def delete_uploaded_file():
         # Rebuild tokenizer vocabulary
         model_state["tokenizer"].build_vocab(rebuilt_corpus)
         model_state["vocab_size"] = len(model_state["tokenizer"].vocab)
+        
+        # Reset model state
+        model_state["model"] = None
+        model_state["active_model_name"] = "None Loaded (Corpus Updated)"
+        model_state["active_dataset"] = ", ".join([f["filename"] for f in metadata["uploaded_files"]]) if metadata["uploaded_files"] else "Default Seed Corpus"
+        model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
         
         upload_logger.info(f"Successfully deleted document '{filename}' and rebuilt corpus/vocab.")
         return api_response(200, "success", f"Document '{filename}' successfully deleted.")
@@ -313,6 +372,11 @@ def start_training():
     with open(CORPUS_PATH, 'r', encoding='utf-8') as f:
         corpus_text = f.read()
         
+    # Update in-memory loaded details
+    model_state["active_dataset"] = ", ".join([f["filename"] for f in metadata["uploaded_files"]]) if metadata["uploaded_files"] else "Default Seed Corpus"
+    model_state["active_model_name"] = "Training... (completed_model.pt)"
+    model_state["active_date"] = "N/A"
+    
     # Start thread
     t = threading.Thread(target=trainer.train, args=(
         corpus_text, epochs, lr, batch_size, embed_dim, context_len, num_layers, num_heads
@@ -341,7 +405,10 @@ def get_status():
         "current_loss": training_state["current_loss"],
         "perplexity": training_state["perplexity"],
         "logs": training_state["logs"][-30:],
-        "config": metadata["config"]
+        "config": metadata["config"],
+        "active_model_name": model_state.get("active_model_name", "Base Model (Initial)"),
+        "active_dataset": model_state.get("active_dataset", "Default Seed Corpus"),
+        "active_date": model_state.get("active_date", "N/A")
     })
 
 @app.route('/api/loss_history', methods=['GET'])
@@ -418,9 +485,38 @@ def clear_chat():
 
 @app.route('/api/models', methods=['GET'])
 def list_models():
-    """List all available saved checkpoint files."""
+    """List all available saved checkpoint files with metadata."""
+    model_list = []
     files = [f for f in os.listdir(CHECKPOINT_DIR) if f.endswith('.pt')]
-    return api_response(200, "success", data={"models": files})
+    for file in files:
+        filepath = os.path.join(CHECKPOINT_DIR, file)
+        try:
+            checkpoint = torch.load(filepath, map_location="cpu")
+            h = checkpoint.get("hyperparams", {})
+            meta = {
+                "filename": file,
+                "epoch": checkpoint.get("epoch", "N/A"),
+                "loss": checkpoint.get("loss", "N/A"),
+                "vocab_size": len(checkpoint.get("vocab", [])),
+                "timestamp": checkpoint.get("timestamp", os.path.getmtime(filepath)),
+                "dataset_name": checkpoint.get("dataset_name", "Unknown"),
+                "hyperparams": h
+            }
+            model_list.append(meta)
+        except Exception as e:
+            log_error(f"Failed to read checkpoint metadata for {file}", e)
+            model_list.append({
+                "filename": file,
+                "epoch": "N/A",
+                "loss": "Error",
+                "vocab_size": 0,
+                "timestamp": os.path.getmtime(filepath),
+                "dataset_name": "Unknown",
+                "hyperparams": {}
+            })
+    # Sort models by timestamp descending
+    model_list.sort(key=lambda x: x["timestamp"], reverse=True)
+    return api_response(200, "success", data={"models": model_list})
 
 @app.route('/api/models/load', methods=['POST'])
 def load_checkpoint():
@@ -464,6 +560,11 @@ def load_checkpoint():
         model_state["num_layers"] = h["num_layers"]
         model_state["num_heads"] = h["num_heads"]
         
+        # Update active model details
+        model_state["active_model_name"] = filename
+        model_state["active_dataset"] = checkpoint.get("dataset_name", "Unknown")
+        model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(checkpoint.get("timestamp", time.time())))
+        
         app_logger.info(f"Loaded model checkpoint '{filename}' successfully.")
         return api_response(200, "success", f"Loaded checkpoint '{filename}' successfully.")
     except Exception as e:
@@ -495,7 +596,10 @@ def save_checkpoint():
                 "num_layers": model_state["num_layers"],
                 "num_heads": model_state["num_heads"]
             },
-            "timestamp": time.time()
+            "dataset_name": model_state.get("active_dataset", "Unknown"),
+            "timestamp": time.time(),
+            "epoch": training_state.get("current_epoch", "Manual"),
+            "loss": training_state.get("current_loss", "Manual")
         }, filepath)
         app_logger.info(f"Weights manually saved to checkpoint file '{filename}'.")
         return api_response(200, "success", f"Model successfully saved as '{filename}'.")
@@ -578,6 +682,11 @@ def recover_last_session():
             model_state["embed_dim"] = h["dim"]
             model_state["num_layers"] = h["num_layers"]
             model_state["num_heads"] = h["num_heads"]
+            
+            # Restore model metadata
+            model_state["active_model_name"] = "completed_model.pt"
+            model_state["active_dataset"] = checkpoint.get("dataset_name", "Seed Corpus")
+            model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(checkpoint.get("timestamp", os.path.getmtime(chkp_path))))
             
             app_logger.info("Automatically restored last model state from completed_model.pt.")
         except Exception as e:

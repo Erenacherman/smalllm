@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dashboard to train and converse with a custom Small Language Model built completely from scratch.">
-    <title>Antigravity - Small Language Model Studio</title>
+    <title>SmallLM Studio - Small Language Model Studio</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
         <aside class="sidebar">
             <div class="brand">
                 <span class="logo-icon">▲</span>
-                <h1 id="main-title">Antigravity</h1>
+                <h1 id="main-title">SmallLM Studio</h1>
                 <span class="logo-sub">SLM STUDIO</span>
             </div>
             
@@ -84,6 +84,11 @@
                     </div>
                     
                     <div id="upload-feedback"></div>
+                    
+                    <div class="append-mode-container" style="margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <input type="checkbox" id="checkbox-append-mode" style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                        <label for="checkbox-append-mode" style="font-size: 0.95rem; color: var(--text-primary); cursor: pointer; font-weight: 500;">Append to existing dataset (default is Replace)</label>
+                    </div>
                     
                     <hr class="card-divider">
                     
@@ -237,6 +242,12 @@
                             <button class="action-btn danger" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;" onclick="clearChatHistory()">Clear Chat</button>
                         </div>
                         <p class="subtitle">Converse with the Small Language Model. Ask it questions about the uploaded files.</p>
+                        
+                        <div class="active-model-meta-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.85rem;">
+                            <span class="device-tag" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3); color: #60a5fa;" id="chat-loaded-model">Model: Base Model (Initial)</span>
+                            <span class="device-tag" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #34d399;" id="chat-loaded-dataset">Dataset: Default Seed Corpus</span>
+                            <span class="device-tag" style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fbbf24;" id="chat-loaded-date">Date: N/A</span>
+                        </div>
                         
                         <div class="chat-message-container" id="chat-messages">
                             <!-- Populated dynamically -->

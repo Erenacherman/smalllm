@@ -55,6 +55,7 @@ class Trainer:
             self.training_state["stop_requested"] = False
             self.training_state["perplexity"] = 0.0
             self.training_state["current_loss"] = 0.0
+            self.training_state["logs"] = []
             
             tokenizer = self.model_state["tokenizer"]
             token_ids = tokenizer.encode(corpus_text)
@@ -176,8 +177,14 @@ class Trainer:
                     "num_layers": self.model_state["num_layers"],
                     "num_heads": self.model_state["num_heads"]
                 },
+                "dataset_name": self.model_state.get("active_dataset", "Unknown"),
                 "timestamp": time.time()
             }, filepath)
+            
+            # Update loaded indicators in state memory
+            self.model_state["active_model_name"] = "completed_model.pt"
+            self.model_state["active_date"] = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+            
             self.log_message("Saved completed checkpoint to 'completed_model.pt'.")
         except Exception as e:
             log_error("Failed to write final model checkpoint", e)

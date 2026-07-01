@@ -23,3 +23,71 @@
 [2026-07-01 11:25:48] [INFO] Epoch 19/20 | Loss: 0.0885 | Perplexity: 1.09 | Time: 244.5s
 [2026-07-01 11:26:00] [INFO] Epoch 20/20 | Loss: 0.0893 | Perplexity: 1.09 | Time: 257.3s
 [2026-07-01 11:26:00] [INFO] Saved completed checkpoint to 'completed_model.pt'.
+[2026-07-01 11:45:54] [INFO] Preparing dataset. Total tokens: 6859
+[2026-07-01 11:45:54] [INFO] Dataset created successfully.
+[2026-07-01 11:45:54] [INFO] Initializing model on cpu...
+[2026-07-01 11:45:54] [INFO] Beginning optimization loops...
+[2026-07-01 11:47:16] [INFO] Epoch 1/20 | Loss: 1.8792 | Perplexity: 6.55 | Time: 82.1s
+[2026-07-01 11:47:16] [INFO] Training cancellation triggered by user.
+[2026-07-01 11:47:20] [INFO] Preparing dataset. Total tokens: 6859
+[2026-07-01 11:47:20] [INFO] Dataset created successfully.
+[2026-07-01 11:47:20] [INFO] Initializing model on cpu...
+[2026-07-01 11:47:20] [INFO] Beginning optimization loops...
+[2026-07-01 11:47:40] [INFO] Epoch 1/20 | Loss: 2.4593 | Perplexity: 11.70 | Time: 20.3s
+[2026-07-01 11:47:40] [INFO] Training cancellation triggered by user.
+[2026-07-01 11:55:20] [INFO] Preparing dataset. Total tokens: 6859
+[2026-07-01 11:55:20] [INFO] Dataset created successfully.
+[2026-07-01 11:55:20] [INFO] Initializing model on cpu...
+[2026-07-01 11:55:20] [INFO] Beginning optimization loops...
+[2026-07-01 11:55:43] [INFO] Epoch 1/20 | Loss: 2.5217 | Perplexity: 12.45 | Time: 23.1s
+[2026-07-01 11:55:43] [INFO] Training cancellation triggered by user.
+[2026-07-01 14:10:00] [INFO] Preparing dataset. Total tokens: 1535
+[2026-07-01 14:10:00] [INFO] Dataset created successfully.
+[2026-07-01 14:10:00] [INFO] Initializing model on cpu...
+[2026-07-01 14:10:04] [INFO] Beginning optimization loops...
+[2026-07-01 14:10:28] [INFO] Epoch 1/20 | Loss: 2.0952 | Perplexity: 8.13 | Time: 24.0s
+[2026-07-01 14:10:51] [INFO] Epoch 2/20 | Loss: 0.7705 | Perplexity: 2.16 | Time: 47.0s
+[2026-07-01 14:11:12] [INFO] Epoch 3/20 | Loss: 0.2151 | Perplexity: 1.24 | Time: 68.5s
+[2026-07-01 14:11:35] [INFO] Epoch 4/20 | Loss: 0.1461 | Perplexity: 1.16 | Time: 90.7s
+[2026-07-01 14:11:52] [INFO] Epoch 5/20 | Loss: 0.1251 | Perplexity: 1.13 | Time: 108.0s
+[2026-07-01 14:12:06] [INFO] Epoch 6/20 | Loss: 0.1236 | Perplexity: 1.13 | Time: 122.3s
+[2026-07-01 14:12:21] [INFO] Epoch 7/20 | Loss: 0.1163 | Perplexity: 1.12 | Time: 136.9s
+[2026-07-01 14:12:39] [INFO] Epoch 8/20 | Loss: 0.1083 | Perplexity: 1.11 | Time: 154.6s
+[2026-07-01 14:13:00] [INFO] Epoch 9/20 | Loss: 0.1016 | Perplexity: 1.11 | Time: 176.2s
+[2026-07-01 14:13:18] [INFO] Epoch 10/20 | Loss: 0.1027 | Perplexity: 1.11 | Time: 194.1s
+[2026-07-01 14:13:33] [INFO] Epoch 11/20 | Loss: 0.1142 | Perplexity: 1.12 | Time: 208.9s
+[2026-07-01 14:13:47] [INFO] Epoch 12/20 | Loss: 0.1139 | Perplexity: 1.12 | Time: 223.5s
+[2026-07-01 14:14:06] [INFO] Epoch 13/20 | Loss: 0.0992 | Perplexity: 1.10 | Time: 241.8s
+[2026-07-01 14:14:20] [INFO] Epoch 14/20 | Loss: 0.0976 | Perplexity: 1.10 | Time: 256.4s
+[2026-07-01 14:14:35] [INFO] Epoch 15/20 | Loss: 0.0973 | Perplexity: 1.10 | Time: 271.5s
+[2026-07-01 14:14:50] [INFO] Epoch 16/20 | Loss: 0.0924 | Perplexity: 1.10 | Time: 285.8s
+[2026-07-01 14:15:08] [INFO] Epoch 17/20 | Loss: 0.0908 | Perplexity: 1.10 | Time: 304.2s
+[2026-07-01 14:15:23] [INFO] Epoch 18/20 | Loss: 0.0882 | Perplexity: 1.09 | Time: 319.3s
+[2026-07-01 14:15:39] [INFO] Epoch 19/20 | Loss: 0.0934 | Perplexity: 1.10 | Time: 334.6s
+[2026-07-01 14:16:00] [INFO] Epoch 20/20 | Loss: 0.1206 | Perplexity: 1.13 | Time: 355.6s
+[2026-07-01 14:16:00] [INFO] Saved completed checkpoint to 'completed_model.pt'.
+[2026-07-01 14:28:04] [INFO] Preparing dataset. Total tokens: 7173
+[2026-07-01 14:28:04] [INFO] Dataset created successfully.
+[2026-07-01 14:28:04] [INFO] Initializing model on cpu...
+[2026-07-01 14:28:04] [INFO] Beginning optimization loops...
+[2026-07-01 14:30:02] [INFO] Epoch 1/20 | Loss: 1.5518 | Perplexity: 4.72 | Time: 117.8s
+[2026-07-01 14:31:47] [INFO] Epoch 2/20 | Loss: 0.2897 | Perplexity: 1.34 | Time: 223.0s
+[2026-07-01 14:33:32] [INFO] Epoch 3/20 | Loss: 0.1873 | Perplexity: 1.21 | Time: 327.8s
+[2026-07-01 14:35:06] [INFO] Epoch 4/20 | Loss: 0.1676 | Perplexity: 1.18 | Time: 422.0s
+[2026-07-01 14:36:48] [INFO] Epoch 5/20 | Loss: 0.1581 | Perplexity: 1.17 | Time: 524.5s
+[2026-07-01 14:38:28] [INFO] Epoch 6/20 | Loss: 0.1501 | Perplexity: 1.16 | Time: 623.8s
+[2026-07-01 14:40:19] [INFO] Epoch 7/20 | Loss: 0.1510 | Perplexity: 1.16 | Time: 734.9s
+[2026-07-01 14:42:05] [INFO] Epoch 8/20 | Loss: 0.1405 | Perplexity: 1.15 | Time: 840.9s
+[2026-07-01 14:43:26] [INFO] Epoch 9/20 | Loss: 0.1432 | Perplexity: 1.15 | Time: 921.9s
+[2026-07-01 14:44:50] [INFO] Epoch 10/20 | Loss: 0.1407 | Perplexity: 1.15 | Time: 1006.3s
+[2026-07-01 14:46:09] [INFO] Epoch 11/20 | Loss: 0.1343 | Perplexity: 1.14 | Time: 1084.7s
+[2026-07-01 14:47:35] [INFO] Epoch 12/20 | Loss: 0.1342 | Perplexity: 1.14 | Time: 1170.9s
+[2026-07-01 14:48:55] [INFO] Epoch 13/20 | Loss: 0.1299 | Perplexity: 1.14 | Time: 1251.4s
+[2026-07-01 14:50:04] [INFO] Epoch 14/20 | Loss: 0.1291 | Perplexity: 1.14 | Time: 1319.6s
+[2026-07-01 14:51:21] [INFO] Epoch 15/20 | Loss: 0.1319 | Perplexity: 1.14 | Time: 1397.2s
+[2026-07-01 14:52:47] [INFO] Epoch 16/20 | Loss: 0.1288 | Perplexity: 1.14 | Time: 1483.4s
+[2026-07-01 14:54:33] [INFO] Epoch 17/20 | Loss: 0.1285 | Perplexity: 1.14 | Time: 1589.0s
+[2026-07-01 14:56:18] [INFO] Epoch 18/20 | Loss: 0.1229 | Perplexity: 1.13 | Time: 1694.3s
+[2026-07-01 14:58:04] [INFO] Epoch 19/20 | Loss: 0.1257 | Perplexity: 1.13 | Time: 1799.8s
+[2026-07-01 14:59:49] [INFO] Epoch 20/20 | Loss: 0.1226 | Perplexity: 1.13 | Time: 1905.5s
+[2026-07-01 14:59:49] [INFO] Saved completed checkpoint to 'completed_model.pt'.

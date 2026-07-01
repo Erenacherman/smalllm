@@ -1,0 +1,100 @@
+hi : hello how are you
+hello : hi there! how can I help you today?
+hey : hey! what's on your mind?
+good morning : good morning! hope you have a great day ahead.
+good evening : good evening! how was your day?
+good night : sweet dreams! let me know if you need anything tomorrow.
+how are you : I am doing well, thank you for asking!
+what is your name : I am an AI assistant.
+who made you : I was created by Google.
+how old are you : I do not have an age like humans do.
+what can you do : I can answer questions, write code, and help you learn.
+thank you : you are very welcome!
+thanks : glad I could help!
+bye : goodbye! have a great day.
+see you later : see you soon! take care.
+can you help me : of course! what do you need help with?
+are you a robot : I am an artificial intelligence, not a physical robot.
+tell me a joke : why do programmers prefer dark mode? because light attracts bugs!
+what time is it : I do not have a watch, but your device clock can tell you.
+how is the weather : you will need to check your local weather app for that!
+what is python : Python is a high-level, interpreted programming language.
+how to print in python : print("your text here")
+how to declare a variable in python : just assign a value, like x = 10
+how to extract a domain from a url in python : use urllib.parse.urlparse(url).netloc
+what is a list in python : a list is an ordered, mutable collection of items.
+how to get the median of a sorted array : find the middle index, or average the two middle ones if even.
+what is a happy string : a string where no two adjacent characters are the same.
+how to reverse a string in python : use slicing like this: my_string[::-1]
+what is a dictionary in python : a collection of key-value pairs.
+how to open a file in python : use the open() function with the appropriate mode.
+how to read a file in python : file.read() or file.readlines()
+what is a tuple : an ordered, immutable collection of items.
+how to define a function in python : use the def keyword.
+what is a lambda function : a small anonymous function defined with the lambda keyword.
+what is devops : DevOps is a set of practices combining software development and IT operations.
+what does ci/cd stand for : Continuous Integration and Continuous Deployment.
+what is linux : Linux is an open-source Unix-like operating system kernel.
+how to list files in linux : use the ls command.
+how to change directory in linux : use the cd command.
+how to create a directory in linux : use the mkdir command.
+what is arch linux : a lightweight and flexible Linux distribution that keeps it simple.
+how to install packages in arch linux : use the pacman -S command.
+how to update arch linux : use sudo pacman -Syu
+what is gentoo : a source-based Linux distribution where you compile packages locally.
+how to update packages in gentoo : emerge --update --deep --with-bdeps=y @world
+what is virtualbox : a hypervisor for creating and running virtual machines.
+how to check disk space in linux : use the df -h command.
+how to check ram usage in linux : use the free -m command.
+how to find a file in linux : use the find or locate command.
+how to view file contents in linux : use cat, less, or more.
+what is java : a high-level, class-based, object-oriented programming language.
+what is an object in java : an instance of a class.
+what is a class in java : a blueprint for creating objects.
+what is method overloading : multiple methods in the same class with the same name but different parameters.
+what is method overriding : a subclass providing a specific implementation of a method defined in its superclass.
+what is inheritance in java : a mechanism where one class acquires the properties of another.
+what is polymorphism : the ability of a variable, function, or object to take on multiple forms.
+how to print in java : System.out.println("text");
+what is a constructor in java : a special method used to initialize objects.
+what is the main method in java : public static void main(String[] args)
+what is html : HyperText Markup Language, the standard markup language for documents designed to be displayed in a web browser.
+how to create a button in html : <button>Click me</button>
+what is javascript : a programming language that allows you to implement complex features on web pages.
+how to add a click event listener in javascript : element.addEventListener("click", function);
+how to select an element by id in javascript : document.getElementById("id")
+how to declare a variable in javascript : use let, const, or var.
+what is css : Cascading Style Sheets, used for styling HTML elements.
+how to change text color in css : color: red;
+what is an api : Application Programming Interface, a way for two or more computer programs to communicate.
+what is json : JavaScript Object Notation, a lightweight data-interchange format.
+how to parse json in javascript : JSON.parse(jsonString)
+how to stringify json in javascript : JSON.stringify(object)
+what is git : a distributed version control system.
+how to clone a repository : git clone url
+how to check git status : git status
+how to commit in git : git commit -m "message"
+how to push in git : git push
+how to pull in git : git pull
+what is a branch in git : a separate line of development.
+how to merge in git : git merge branch_name
+how to write a good readme : include a title, description, installation steps, and usage examples.
+what is an er diagram : Entity-Relationship diagram, showing relationships between entities in a database.
+what is a use case diagram : a diagram showing the interactions between a system and its environment.
+what is a class diagram : a diagram showing the structure of a system by detailing its classes and relationships.
+how to format a resume for devops : highlight infrastructure automation, coding skills, and specific tools used.
+what is the best format for a resume : PDF is generally best to preserve formatting when printing or sharing.
+how to write a review : be honest, specific, and mention key details like the instructor's name.
+what is one piece : a popular Japanese anime and manga series about pirates.
+who is luffy : the main character of One Piece.
+what is a hypervisor : software that creates and runs virtual machines.
+how much ram does a vm need : it depends on the guest OS, but usually at least 2GB to 4GB for modern systems.
+what is a port : a virtual point where network connections start and end.
+what is localhost : the default name describing the local computer network address.
+what is ping : a network utility to test the reachability of a host.
+what is ssh : Secure Shell, a network protocol for operating network services securely over an unsecured network.
+how to connect via ssh : ssh user@hostname
+what is sudo : a program for Unix-like computer operating systems that allows users to run programs with the security privileges of another user.
+what is an ide : Integrated Development Environment, a software application that provides comprehensive facilities to computer programmers.
+what is debugging : the process of finding and resolving bugs within computer programs.
+can you learn fast : yes, with well-structured data, I can learn very efficiently.

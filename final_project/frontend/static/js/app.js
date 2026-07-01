@@ -8,6 +8,7 @@
 
 let lossChartObj = null;
 let statusInterval = null;
+let configLoaded = false;
 
 document.addEventListener("DOMContentLoaded", () => {
     setupSliders();
@@ -118,6 +119,10 @@ function uploadFile(file) {
     progressText.textContent = `Ingesting ${file.name}...`;
     feedback.innerHTML = "";
     
+    const appendCheckbox = document.getElementById("checkbox-append-mode");
+    const appendVal = appendCheckbox ? appendCheckbox.checked : false;
+    formData.append("append", appendVal);
+    
     fetch("/api/upload", {
         method: "POST",
         body: formData
@@ -136,6 +141,8 @@ function uploadFile(file) {
         
         loadUploadedFiles();
         loadDatasetInfo();
+        loadVocabulary();
+        loadChatHistory(); // Clear or update chat list if corpus resets
     })
     .catch(err => {
         progressText.textContent = "Processing failed.";
@@ -307,6 +314,21 @@ function startTraining() {
     const num_heads = document.getElementById("input-heads").value;
     const num_layers = document.getElementById("input-layers").value;
     
+    // Reset UI metrics before training starts
+    document.getElementById("metric-loss").textContent = "0.0000";
+    document.getElementById("metric-perplexity").textContent = "0.00";
+    document.getElementById("metric-epoch").textContent = `0 / ${epochs}`;
+    document.getElementById("training-progress-bar").style.width = "0%";
+    document.getElementById("training-progress-percent").textContent = "0%";
+    document.getElementById("console-logs").textContent = "Starting optimization loop...\n";
+    
+    // Clear loss graph points
+    if (lossChartObj) {
+        lossChartObj.data.labels = [];
+        lossChartObj.data.datasets[0].data = [];
+        lossChartObj.update();
+    }
+    
     document.getElementById("btn-start-train").disabled = true;
     document.getElementById("btn-stop-train").disabled = false;
     
@@ -357,10 +379,21 @@ function startStatusPolling() {
             }
             
             // Set inputs to match configuration
-            if (data.config) {
-                document.getElementById("input-epochs").placeholder = data.config.epochs;
-                document.getElementById("input-lr").placeholder = data.config.lr;
+            if (data.config && !configLoaded) {
+                document.getElementById("input-epochs").value = data.config.epochs;
+                document.getElementById("input-lr").value = data.config.lr;
+                document.getElementById("input-batch").value = data.config.batch_size;
+                document.getElementById("input-context").value = data.config.context_len;
+                document.getElementById("input-dim").value = data.config.embed_dim;
+                document.getElementById("input-heads").value = data.config.num_heads;
+                document.getElementById("input-layers").value = data.config.num_layers;
+                configLoaded = true;
             }
+            
+            // Set active model details in Chat Arena
+            document.getElementById("chat-loaded-model").textContent = `Model: ${data.active_model_name || "Base Model (Initial)"}`;
+            document.getElementById("chat-loaded-dataset").textContent = `Dataset: ${data.active_dataset || "Default Seed Corpus"}`;
+            document.getElementById("chat-loaded-date").textContent = `Date: ${data.active_date || "N/A"}`;
             
             document.getElementById("metric-loss").textContent = parseFloat(data.current_loss).toFixed(4);
             document.getElementById("metric-perplexity").textContent = parseFloat(data.perplexity).toFixed(2);
@@ -505,18 +538,32 @@ function loadCheckpointList() {
             return;
         }
         
-        models.forEach(modelFile => {
+        models.forEach(m => {
             const card = document.createElement("div");
             card.className = "model-card";
+            
+            const h = m.hyperparams;
+            const configStr = h && h.dim ? `Layers: ${h.num_layers} | Heads: ${h.num_heads} | Dim: ${h.dim} | Context: ${h.context_len}` : "N/A";
+            const lossVal = typeof m.loss === 'number' ? m.loss.toFixed(4) : m.loss;
+            const dateStr = new Date(m.timestamp * 1000).toLocaleString();
+            
             card.innerHTML = `
                 <div>
-                    <div class="model-name">${escapeHTML(modelFile)}</div>
-                    <div class="model-meta">PyTorch State Checkpoint</div>
+                    <div class="model-name" style="font-weight: 700; color: #fff; margin-bottom: 0.5rem;">${escapeHTML(m.filename)}</div>
+                    <div class="model-meta-info" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.2rem;">
+                        <div><strong>Dataset:</strong> ${escapeHTML(m.dataset_name)}</div>
+                        <div><strong>Date:</strong> ${dateStr}</div>
+                        <div><strong>Epochs:</strong> ${m.epoch} | <strong>Loss:</strong> ${lossVal}</div>
+                        <div><strong>Vocab Size:</strong> ${m.vocab_size} chars</div>
+                        <div style="font-size: 0.75rem; background: rgba(255,255,255,0.03); padding: 0.3rem 0.5rem; border-radius: 4px; margin-top: 0.4rem; border: 1px solid var(--border-color);">
+                            ${escapeHTML(configStr)}
+                        </div>
+                    </div>
                 </div>
-                <div class="model-card-actions" style="margin-top: 1rem; display: flex; gap: 0.4rem;">
-                    <button class="card-btn load" onclick="loadCheckpoint('${modelFile}')">Load</button>
-                    <button class="card-btn rename" onclick="renameCheckpoint('${modelFile}')">Rename</button>
-                    <button class="card-btn delete" onclick="deleteCheckpoint('${modelFile}')">Purge</button>
+                <div class="model-card-actions" style="display: flex; gap: 0.4rem;">
+                    <button class="card-btn load" onclick="loadCheckpoint('${m.filename}')">Load</button>
+                    <button class="card-btn rename" onclick="renameCheckpoint('${m.filename}')">Rename</button>
+                    <button class="card-btn delete" onclick="deleteCheckpoint('${m.filename}')">Purge</button>
                 </div>
             `;
             container.appendChild(card);

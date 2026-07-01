@@ -3,3 +3,17 @@
 [2026-07-01 11:20:58] [INFO] Saved uploaded document: Ananthu_tution-fee.docx (8239 bytes)
 [2026-07-01 11:20:58] [INFO] Running DOCX parser on: Ananthu_tution-fee.docx
 [2026-07-01 11:20:58] [INFO] Successfully processed upload 'Ananthu_tution-fee.docx'. Vocab updated: True
+[2026-07-01 11:45:24] [INFO] Saved uploaded document: smart_dev_script.docx (10384 bytes)
+[2026-07-01 11:45:24] [INFO] Running DOCX parser on: smart_dev_script.docx
+[2026-07-01 11:45:24] [INFO] Successfully processed upload 'smart_dev_script.docx'. Vocab updated: True
+[2026-07-01 11:58:30] [INFO] Running DOCX parser on: smart_dev_script.docx
+[2026-07-01 11:58:30] [INFO] Successfully deleted document 'Ananthu_tution-fee.docx' and rebuilt corpus/vocab.
+[2026-07-01 11:58:35] [INFO] Successfully deleted document 'smart_dev_script.docx' and rebuilt corpus/vocab.
+[2026-07-01 13:56:40] [INFO] Running TXT parser on: doc1.txt
+[2026-07-01 14:08:56] [INFO] Running TXT parser on: doc1.txt
+[2026-07-01 14:09:39] [INFO] Saved uploaded document: corpus.txt (1535 bytes)
+[2026-07-01 14:09:39] [INFO] Running TXT parser on: corpus.txt
+[2026-07-01 14:09:39] [INFO] Successfully processed upload 'corpus.txt'. Vocab updated: True
+[2026-07-01 14:27:04] [INFO] Saved uploaded document: train.txt (7173 bytes)
+[2026-07-01 14:27:04] [INFO] Running TXT parser on: train.txt
+[2026-07-01 14:27:04] [INFO] Successfully processed upload 'train.txt'. Vocab updated: True
